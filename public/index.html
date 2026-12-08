@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg">
+<title>Clue Detective Sheet</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<section id="home">
+  <div class="home-card">
+    <h1>CLUE</h1>
+    <p class="sub">Detective Score Card</p>
+    <label>Your name</label>
+    <input id="name" maxlength="14" placeholder="e.g. Sam" autocomplete="off" autocapitalize="words">
+    <button class="btn primary" data-act="create">Create a new game</button>
+    <div class="or">or join friends</div>
+    <input id="code" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" class="code-in">
+    <button class="btn" data-act="join">Join game</button>
+    <p class="hint">2–6 players. Your sheet and seat are saved on this device — you can close or switch tabs and come right back.</p>
+  </div>
+</section>
+
+<section id="game" hidden>
+  <header id="top"></header>
+  <div id="banner"></div>
+  <main>
+    <div class="pane" id="pane-sheet"><div id="sheetWrap"></div>
+      <div class="notes"><label for="notesText">My notes</label><textarea id="notesText" rows="3" placeholder="Free notes…"></textarea>
+        <p class="hint">Tap a square: ✗ not held · ✓ held · ? maybe. Faded marks are filled in automatically from your hand, cards shown to you, and who couldn't disprove. Long-press a square to reset it.</p></div>
+    </div>
+    <div class="pane" id="pane-play" hidden></div>
+    <div class="pane" id="pane-log" hidden></div>
+    <div class="pane" id="pane-rules" hidden>
+      <div class="card">
+        <h3>How to play (the short version)</h3>
+        <ol>
+          <li><b>Goal:</b> work out the secret <b>suspect, weapon and room</b>. Three cards are in the envelope; the other 18 are dealt out. Your hand is shown in the app and pre-marked on your sheet.</li>
+          <li><b>Turn order</b> follows the board: Scarlett, Mustard, White, Green, Peacock, Plum (only seated characters play).</li>
+          <li><b>On your turn:</b> roll and move on the board. If you end in a room you may make a <b>suggestion</b> naming a suspect, a weapon and <b>that room</b>.</li>
+          <li><b>Move the named suspect's token and weapon into that room</b> (the app reminds everyone).</li>
+          <li>Going clockwise, the first player holding any of the three cards must <b>secretly show you one</b>. Others only see that someone showed a card. If nobody can, nobody has them — they might be in the envelope!</li>
+          <li>One suggestion per turn. After it you may <b>accuse</b> or end your turn.</li>
+          <li><b>Accusation:</b> name suspect, weapon and room. Right = you win. Wrong = you're <b>out</b> — but you keep your cards and must still show them to disprove others.</li>
+          <li>If everyone else is out, the last detective standing wins.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Using the sheet</h3>
+        <ul>
+          <li>Each column is a player. Tap squares to cycle ✗ / ✓ / ?.</li>
+          <li>★ means every player is ruled out for that card — it's probably in the envelope.</li>
+          <li>♦ marks cards in your own hand.</li>
+          <li>The app never reveals other hands. Only the card shown <i>to you</i> is revealed to you.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+  <nav id="nav">
+    <button data-act="tab" data-tab="sheet"><span>📋</span>Sheet</button>
+    <button data-act="tab" data-tab="play"><span>🎲</span>Play<i class="pip" hidden></i></button>
+    <button data-act="tab" data-tab="log"><span>📜</span>Log</button>
+    <button data-act="tab" data-tab="rules"><span>📖</span>Rules</button>
+  </nav>
+</section>
+
+<div id="modal" hidden></div>
+<div id="toast"></div>
+<div id="conn" hidden>Reconnecting…</div>
+<script src="/cards.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
