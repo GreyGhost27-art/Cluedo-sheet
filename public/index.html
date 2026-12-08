@@ -13,67 +13,41 @@
 </head>
 <body>
 
-<section id="home">
+<section id="setup">
   <div class="home-card">
     <h1>CLUE</h1>
     <p class="sub">Detective Score Card</p>
-    <label>Your name</label>
-    <input id="name" maxlength="14" placeholder="e.g. Sam" autocomplete="off" autocapitalize="words">
-    <button class="btn primary" data-act="create">Create a new game</button>
-    <div class="or">or join friends</div>
-    <input id="code" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" class="code-in">
-    <button class="btn" data-act="join">Join game</button>
-    <p class="hint">2–6 players. Your sheet and seat are saved on this device — you can close or switch tabs and come right back.</p>
+    <label>Number of players</label>
+    <div class="count" id="count"></div>
+    <label>Player names</label>
+    <div id="names"></div>
+    <button class="btn primary" id="startBtn">Start sheet</button>
+    <p class="hint">Your sheet is saved on this phone automatically — closing the app or switching tabs never clears it.</p>
   </div>
 </section>
 
-<section id="game" hidden>
-  <header id="top"></header>
-  <div id="banner"></div>
+<section id="app" hidden>
+  <header id="top"><span class="title">CLUE</span><span>Detective Sheet</span><button class="mini" id="resetBtn">New game</button></header>
   <main>
-    <div class="pane" id="pane-sheet"><div id="sheetWrap"></div>
-      <div class="notes"><label for="notesText">My notes</label><textarea id="notesText" rows="3" placeholder="Free notes…"></textarea>
-        <p class="hint">Tap a square: ✗ not held · ✓ held · ? maybe. Faded marks are filled in automatically from your hand, cards shown to you, and who couldn't disprove. Long-press a square to reset it.</p></div>
+    <div class="pane" id="pane-sheet">
+      <div id="sheetWrap"></div>
+      <div class="notes"><label for="notesText">Notes</label><textarea id="notesText" rows="3" placeholder="Free notes…"></textarea>
+        <p class="hint">Tap a square to cycle: ✗ → ✓ → ? → blank. Long-press to clear it. Tap a player's name to rename. Tap a card name to highlight it.</p></div>
     </div>
-    <div class="pane" id="pane-play" hidden></div>
-    <div class="pane" id="pane-log" hidden></div>
     <div class="pane" id="pane-rules" hidden>
-      <div class="card">
-        <h3>How to play (the short version)</h3>
-        <ol>
-          <li><b>Goal:</b> work out the secret <b>suspect, weapon and room</b>. Three cards are in the envelope; the other 18 are dealt out. Your hand is shown in the app and pre-marked on your sheet.</li>
-          <li><b>Turn order</b> follows the board: Scarlett, Mustard, White, Green, Peacock, Plum (only seated characters play).</li>
-          <li><b>On your turn:</b> roll and move on the board. If you end in a room you may make a <b>suggestion</b> naming a suspect, a weapon and <b>that room</b>.</li>
-          <li><b>Move the named suspect's token and weapon into that room</b> (the app reminds everyone).</li>
-          <li>Going clockwise, the first player holding any of the three cards must <b>secretly show you one</b>. Others only see that someone showed a card. If nobody can, nobody has them — they might be in the envelope!</li>
-          <li>One suggestion per turn. After it you may <b>accuse</b> or end your turn.</li>
-          <li><b>Accusation:</b> name suspect, weapon and room. Right = you win. Wrong = you're <b>out</b> — but you keep your cards and must still show them to disprove others.</li>
-          <li>If everyone else is out, the last detective standing wins.</li>
-        </ol>
-      </div>
-      <div class="card">
-        <h3>Using the sheet</h3>
-        <ul>
-          <li>Each column is a player. Tap squares to cycle ✗ / ✓ / ?.</li>
-          <li>★ means every player is ruled out for that card — it's probably in the envelope.</li>
-          <li>♦ marks cards in your own hand.</li>
-          <li>The app never reveals other hands. Only the card shown <i>to you</i> is revealed to you.</li>
-        </ul>
-      </div>
+      <div class="seg"><button data-r="multi" class="on">3–6 players</button><button data-r="two">2 players</button></div>
+      <div id="rules"></div>
     </div>
   </main>
   <nav id="nav">
-    <button data-act="tab" data-tab="sheet"><span>📋</span>Sheet</button>
-    <button data-act="tab" data-tab="play"><span>🎲</span>Play<i class="pip" hidden></i></button>
-    <button data-act="tab" data-tab="log"><span>📜</span>Log</button>
-    <button data-act="tab" data-tab="rules"><span>📖</span>Rules</button>
+    <button data-tab="sheet" class="on"><span>📋</span>Sheet</button>
+    <button data-tab="rules"><span>📖</span>Rules</button>
   </nav>
 </section>
 
-<div id="modal" hidden></div>
 <div id="toast"></div>
-<div id="conn" hidden>Reconnecting…</div>
 <script src="/cards.js"></script>
+<script src="/rules.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>
