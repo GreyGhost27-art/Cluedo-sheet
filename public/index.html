@@ -21,8 +21,13 @@
     <div class="count" id="count"></div>
     <label>Player names</label>
     <div id="names"></div>
-    <button class="btn primary" id="startBtn">Start sheet</button>
-    <p class="hint">Your sheet is saved on this phone automatically — closing the app or switching tabs never clears it.</p>
+    <button class="btn primary" id="startBtn">Start sheet (just me)</button>
+    <div class="or">or record the game with friends</div>
+    <label>Your name</label>
+    <input id="myName" maxlength="14" placeholder="e.g. Sam" autocomplete="off" autocapitalize="words">
+    <button class="btn" id="createBtn">Create online game</button>
+    <div class="row"><input id="code" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" class="code-in"><button class="btn" id="joinBtn" style="width:auto;padding:13px 20px">Join</button></div>
+    <p class="hint">Your sheet is saved on this phone automatically — closing the app or switching tabs never clears it. Online games only store each player's finished sheet; everyone sees all sheets after the host ends the game.</p>
   </div>
 </section>
 
@@ -34,6 +39,7 @@
       <div class="notes"><label for="notesText">Notes</label><textarea id="notesText" rows="3" placeholder="Free notes…"></textarea>
         <p class="hint">Tap a square to cycle: ✗ → ✓ → ? → blank. Long-press to clear it. Tap a player's name to rename. Tap a card name to highlight it.</p></div>
     </div>
+    <div class="pane" id="pane-game" hidden></div>
     <div class="pane" id="pane-rules" hidden>
       <div class="seg"><button data-r="multi" class="on">3–6 players</button><button data-r="two">2 players</button></div>
       <div id="rules"></div>
@@ -41,6 +47,7 @@
   </main>
   <nav id="nav">
     <button data-tab="sheet" class="on"><span>📋</span>Sheet</button>
+    <button data-tab="game" id="gameTab" hidden><span>👥</span>Game</button>
     <button data-tab="rules"><span>📖</span>Rules</button>
   </nav>
 </section>
